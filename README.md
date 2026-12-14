@@ -1,22 +1,61 @@
-# Autotouch Go SDK
+# Autotouch Go SDK & CLI
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/Autotouch-AI/autotouch-go.svg)](https://pkg.go.dev/github.com/Autotouch-AI/autotouch-go)
 [![CI](https://github.com/Autotouch-AI/autotouch-go/actions/workflows/ci.yml/badge.svg)](https://github.com/Autotouch-AI/autotouch-go/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Official Go SDK for [Autotouch AI](https://www.autotouch.ai).
+Official Go SDK and standalone CLI binary for [Autotouch AI](https://www.autotouch.ai).
 
 Autotouch is the AI-first sales engagement platform for growing sales teams. AI agents research accounts, find verified emails and mobiles, build sequences and queue parallel-dialer calls. Reps approve every email and message before it goes out, and have the conversations.
 
 - **Zero external runtime dependencies** — built entirely on the Go standard library (`net/http`, `encoding/json`, `context`).
 - **Typed requests, responses, and errors** — inspect API failures cleanly with `errors.As` and `*autotouch.APIError`.
+- **Standalone CLI** — prebuilt single-file binaries for Windows (`x64`, `arm64`), Linux (`amd64`), and macOS (`arm64`).
 - **Context-aware & concurrent-safe** — reuse a single `*autotouch.Client` across goroutines.
 - **Go 1.21+** supported.
 
 ## Installation
 
+### Go SDK
+
 ```bash
 go get github.com/Autotouch-AI/autotouch-go
+```
+
+### CLI
+
+Install via Go:
+
+```bash
+go install github.com/Autotouch-AI/autotouch-go/cmd/autotouch@latest
+```
+
+Install on Windows via Scoop:
+
+```powershell
+scoop bucket add autotouch https://github.com/Autotouch-AI/scoop-bucket
+scoop install autotouch
+```
+
+Install on Windows via Winget (once published):
+
+```powershell
+winget install AutotouchAI.Autotouch
+```
+
+Or download a prebuilt archive directly from [GitHub Releases](https://github.com/Autotouch-AI/autotouch-go/releases).
+
+## CLI Quickstart
+
+```bash
+export AUTOTOUCH_API_KEY="your-api-key"
+
+autotouch --version
+autotouch auth check
+autotouch leads query --search "acme.com" --limit 25
+autotouch leads get <lead_id>
+autotouch companies query --search "acme" --limit 25
+autotouch companies get <company_id>
 ```
 
 ## Authentication
@@ -65,7 +104,7 @@ client, err := autotouch.NewClient(
 )
 ```
 
-## Quickstart
+## Go SDK Quickstart
 
 ### Leads
 

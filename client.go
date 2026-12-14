@@ -22,7 +22,7 @@ const (
 	DefaultTimeout = 30 * time.Second
 
 	// Version is the semantic version of the autotouch-go SDK.
-	Version = "0.1.0"
+	Version = "0.2.0"
 
 	// EnvAPIKey is the environment variable read by [NewClientFromEnv] for the
 	// Autotouch Developer API Key.

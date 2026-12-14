@@ -1,0 +1,85 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+
+      - name: Vet and test
+        run: |
+          go vet ./...
+          go test -v -race ./...
+
+      - name: Cross-compile release archives
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          VERSION="${TAG#v}"
+          mkdir -p dist
+
+          build_zip() {
+            local goos="$1"
+            local goarch="$2"
+            local stage="dist/stage_${goos}_${goarch}"
+            local archive="dist/autotouch_${VERSION}_${goos}_${goarch}.zip"
+            mkdir -p "${stage}"
+            CGO_ENABLED=0 GOOS="${goos}" GOARCH="${goarch}" \
+              go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" \
+              -o "${stage}/autotouch.exe" ./cmd/autotouch
+            cp LICENSE README.md "${stage}/"
+            (cd "${stage}" && zip -q -r "../$(basename "${archive}")" autotouch.exe LICENSE README.md)
+            rm -rf "${stage}"
+          }
+
+          build_tar() {
+            local goos="$1"
+            local goarch="$2"
+            local stage="dist/stage_${goos}_${goarch}"
+            local archive="dist/autotouch_${VERSION}_${goos}_${goarch}.tar.gz"
+            mkdir -p "${stage}"
+            CGO_ENABLED=0 GOOS="${goos}" GOARCH="${goarch}" \
+              go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" \
+              -o "${stage}/autotouch" ./cmd/autotouch
+            cp LICENSE README.md "${stage}/"
+            tar -czf "${archive}" -C "${stage}" autotouch LICENSE README.md
+            rm -rf "${stage}"
+          }
+
+          build_zip windows amd64
+          build_zip windows arm64
+          build_tar linux amd64
+          build_tar darwin arm64
+
+          (cd dist && sha256sum autotouch_* > checksums.txt)
+          cat dist/checksums.txt
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          VERSION="${TAG#v}"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" dist/autotouch_* dist/checksums.txt --clobber
+          else
+            gh release create "${TAG}" dist/autotouch_* dist/checksums.txt \
+              --title "Autotouch Go SDK & CLI ${TAG}" \
+              --notes "Autotouch Go SDK and cross-compiled \`autotouch\` CLI binaries (${VERSION}) for Windows (x64, arm64), Linux (amd64), and macOS (arm64)."
+          fi
