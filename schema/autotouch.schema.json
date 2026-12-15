@@ -1,0 +1,135 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/Autotouch-AI/autotouch-go/main/schema/autotouch.schema.json",
+  "title": "Autotouch AI Configuration",
+  "description": "Configuration file for the Autotouch AI CLI, SDKs, and developer integrations (https://www.autotouch.ai).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri",
+      "description": "JSON Schema URI for editor validation and autocompletion."
+    },
+    "baseUrl": {
+      "type": "string",
+      "format": "uri",
+      "default": "https://app.autotouch.ai/api",
+      "description": "Base URL for the Autotouch AI REST API."
+    },
+    "apiKeyEnv": {
+      "type": "string",
+      "default": "AUTOTOUCH_API_KEY",
+      "pattern": "^[A-Z_][A-Z0-9_]*$",
+      "description": "Environment variable name storing the Autotouch Developer API key. Never store secret keys directly in configuration files."
+    },
+    "timeoutSeconds": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 300,
+      "default": 30,
+      "description": "HTTP request timeout in seconds."
+    },
+    "maxRetries": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "default": 3,
+      "description": "Maximum number of automatic retries on transient 429 or 5xx API responses."
+    },
+    "outputFormat": {
+      "type": "string",
+      "enum": [
+        "json",
+        "pretty",
+        "ndjson"
+      ],
+      "default": "pretty",
+      "description": "Default output formatting for CLI commands."
+    },
+    "defaults": {
+      "type": "object",
+      "description": "Default query options for leads and companies commands.",
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 25,
+          "description": "Default page size for leads and companies queries."
+        },
+        "includeCount": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include total record count in paginated query responses."
+        },
+        "includeResearchData": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include AI research enrichment columns in lead and company responses."
+        }
+      }
+    },
+    "webhooks": {
+      "type": "object",
+      "description": "Inbound/outbound webhook configuration for Autotouch event integrations.",
+      "additionalProperties": false,
+      "properties": {
+        "endpointUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "HTTPS endpoint URL receiving Autotouch webhook events."
+        },
+        "signingSecretEnv": {
+          "type": "string",
+          "default": "AUTOTOUCH_WEBHOOK_SECRET",
+          "pattern": "^[A-Z_][A-Z0-9_]*$",
+          "description": "Environment variable name containing the HMAC signing secret."
+        },
+        "events": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Subscribed Autotouch webhook event types.",
+          "items": {
+            "type": "string",
+            "enum": [
+              "lead.created",
+              "lead.updated",
+              "company.created",
+              "company.updated",
+              "sequence.enrolled",
+              "email.replied"
+            ]
+          }
+        }
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "description": "Named environment profiles (for example, production or sandbox workspaces).",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "baseUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "Override base URL for this profile."
+          },
+          "apiKeyEnv": {
+            "type": "string",
+            "pattern": "^[A-Z_][A-Z0-9_]*$",
+            "description": "Override API key environment variable name for this profile."
+          },
+          "timeoutSeconds": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 300,
+            "description": "Override HTTP request timeout in seconds for this profile."
+          }
+        }
+      }
+    }
+  }
+}

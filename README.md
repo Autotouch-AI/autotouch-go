@@ -251,3 +251,20 @@ if err != nil {
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Configuration (`autotouch.json`)
+
+Projects using the Autotouch CLI, SDKs, or webhook integrations can validate `autotouch.json` / `.autotouch.json` configuration files using the published JSON Schema (`schema/autotouch.schema.json`):
+
+```json
+{
+  "$schema": "https://raw.githubusercontent.com/Autotouch-AI/autotouch-go/main/schema/autotouch.schema.json",
+  "baseUrl": "https://app.autotouch.ai/api",
+  "apiKeyEnv": "AUTOTOUCH_API_KEY",
+  "timeoutSeconds": 30,
+  "defaults": {
+    "limit": 25,
+    "includeResearchData": false
+  }
+}
+```
