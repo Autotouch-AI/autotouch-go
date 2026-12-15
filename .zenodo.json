@@ -1,0 +1,48 @@
+{
+  "title": "Autotouch Go SDK & CLI",
+  "upload_type": "software",
+  "description": "<p>Official Go SDK and standalone CLI binary for <a href=\"https://www.autotouch.ai\">Autotouch AI</a> — the AI-first sales engagement platform for growing sales teams. Built with zero external runtime dependencies on the Go standard library with typed requests, responses, error helpers, and cross-platform CLI binaries. Explore the <a href=\"https://www.autotouch.ai/docs\">Autotouch documentation</a> and <a href=\"https://www.autotouch.ai/docs/api/quickstart\">REST API quickstart</a> for scopes and integration guides.</p>",
+  "creators": [
+    {
+      "name": "Autotouch AI",
+      "affiliation": "Autotouch AI"
+    }
+  ],
+  "keywords": [
+    "autotouch",
+    "sales-engagement",
+    "outbound",
+    "crm",
+    "leads",
+    "ai-sales",
+    "golang",
+    "go",
+    "sdk",
+    "cli"
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://www.autotouch.ai",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.autotouch.ai/docs",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.autotouch.ai/docs/api/quickstart",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://pkg.go.dev/github.com/Autotouch-AI/autotouch-go",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
